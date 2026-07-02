@@ -1,0 +1,306 @@
+/* =====================================================================
+   THÈME BLEU MODERNE — Gestion des Étudiants
+   ===================================================================== */
+
+/* --- Variables de couleur centralisées --- */
+:root {
+    --bleu-principal: #4a90d9;
+    --bleu-fonce: #357abd;
+    --bleu-tres-fonce: #2a5d8f;
+    --fond-page: #f5f7fa;
+    --fond-carte: #ffffff;
+    --bordure: #e1e8ed;
+    --texte: #2c3e50;
+    --texte-clair: #7f8c8d;
+    --vert: #2ecc71;
+    --vert-fonce: #27ae60;
+    --orange: #f39c12;
+    --orange-fonce: #d68910;
+    --rouge: #e74c3c;
+    --rouge-fonce: #c0392b;
+    --gris: #95a5a6;
+    --gris-fonce: #7f8c8d;
+}
+
+/* --- Layout global --- */
+.app {
+    min-height: 100vh;
+    background-color: var(--fond-page);
+    color: var(--texte);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app-main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/* --- Barre du haut (Header) --- */
+.app-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1.2rem 2rem;
+    background: linear-gradient(135deg, var(--bleu-principal) 0%, var(--bleu-tres-fonce) 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.app-logo {
+    font-size: 2rem;
+    line-height: 1;
+}
+.app-title {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* =====================================================================
+   FORMULAIRE
+   ===================================================================== */
+.form-container {
+    max-width: 100%;
+    margin: 0 0 2rem 0;
+    padding: 2rem;
+    background: var(--fond-carte);
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+.person-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 180px;
+}
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--texte);
+    font-size: 0.9rem;
+}
+.form-group input,
+.form-group select {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--bleu-principal);
+    box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.15);
+}
+
+/* --- Boutons --- */
+.btn {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.2s, transform 0.1s;
+}
+.btn:active {
+    transform: scale(0.97);
+}
+.btn-add {
+    background-color: var(--bleu-principal);
+    color: white;
+}
+.btn-add:hover {
+    background-color: var(--bleu-fonce);
+}
+.btn-detail {
+    background-color: var(--bleu-principal);
+    color: white;
+    margin: 0 4px 0 0;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+.btn-detail:hover {
+    background-color: var(--bleu-fonce);
+}
+.btn-edit {
+    background-color: var(--orange);
+    color: white;
+    margin: 0 4px 0 0;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+.btn-edit:hover {
+    background-color: var(--orange-fonce);
+}
+.btn-delete {
+    background-color: var(--rouge);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+.btn-delete:hover {
+    background-color: var(--rouge-fonce);
+}
+.btn-cancel {
+    background-color: var(--gris);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+}
+.btn-cancel:hover {
+    background-color: var(--gris-fonce);
+}
+.error-message {
+    color: var(--rouge);
+    font-weight: 500;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    width: 100%;
+}
+
+/* =====================================================================
+   TABLEAU
+   ===================================================================== */
+.table-container {
+    background: var(--fond-carte);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+.table-container h2 {
+    font-size: 1.25rem;
+    margin: 0 0 1rem 0;
+    color: var(--bleu-tres-fonce);
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+th,
+td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--bordure);
+}
+th {
+    background-color: var(--bleu-principal);
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+/* Lignes alternées + survol */
+tbody tr:nth-child(even) {
+    background-color: #f8fafd;
+}
+tbody tr:hover {
+    background-color: #e8f1fb;
+}
+.empty-message {
+    color: var(--texte-clair);
+    font-style: italic;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+/* =====================================================================
+   MODALE — enfin centrée sur l'écran !
+   ===================================================================== */
+.modal-overlay {
+    /* position: fixed = par rapport à la fenêtre entière, pas au parent.
+       On couvre TOUT l'écran avec un voile sombre semi-transparent. */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+.modal-content {
+    /* La modale elle-même, centrée grâce au flex du parent.
+       max-width évite qu'elle soit trop large sur grand écran. */
+    position: relative;
+    background: white;
+    width: 90%;
+    max-width: 480px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    animation: slideUp 0.25s ease;
+}
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+.modal-content h3 {
+    margin: 0 0 1.2rem 0;
+    color: var(--bleu-tres-fonce);
+    font-size: 1.2rem;
+}
+.modal-content p {
+    margin: 0.6rem 0;
+    line-height: 1.5;
+}
+.modal-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.8rem;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--texte-clair);
+    padding: 0;
+}
+.modal-close:hover {
+    color: var(--rouge);
+}
+
+/* --- Formulaire d'édition dans la modale --- */
+.edit-form .form-group {
+    margin-bottom: 0.9rem;
+}
+.edit-actions {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+    justify-content: flex-end;
+}
